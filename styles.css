@@ -1,0 +1,254 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3ece4;
+    color: #3e2c22;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+#ambientLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.coffee-bean {
+    position: absolute;
+    bottom: -24px;
+    width: var(--bean-size);
+    height: calc(var(--bean-size) * 0.75);
+    border-radius: 50% 44% 50% 44%;
+    background: radial-gradient(circle at 30% 30%, #c8a27a 0%, #8b5e3c 45%, #5a3f2d 100%);
+    opacity: var(--bean-opacity);
+    transform: translateX(0) rotate(0deg);
+    animation: drift var(--drift-duration) linear infinite, spin var(--spin-duration) ease-in-out infinite;
+    animation-delay: var(--drift-delay), var(--spin-delay);
+}
+
+h1 {
+    margin: 0;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: #6f4e37;
+}
+
+.panel {
+    background: #fff8f1;
+    border: 1px solid #d2b48c;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+    box-shadow: 0 6px 18px rgba(111, 78, 55, 0.08);
+    animation: floatPanel 6s ease-in-out infinite;
+}
+
+.panel:nth-of-type(2) {
+    animation-delay: 0.7s;
+}
+
+.panel:nth-of-type(3) {
+    animation-delay: 1.4s;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+select,
+button {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #c4a484;
+    font-size: 15px;
+    background: #fffdf9;
+    color: #3e2c22;
+}
+
+button {
+    cursor: pointer;
+    background: #6f4e37;
+    color: #ffffff;
+    border: none;
+    animation: pulseButton 2.6s ease-in-out infinite;
+}
+
+button:hover {
+    background: #5a3f2d;
+}
+
+.result p {
+    margin: 8px 0;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+}
+
+.result-grid p {
+    line-height: 1.5;
+}
+
+.elements-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 8px;
+}
+
+.element-item {
+    padding: 8px;
+    border: 1px solid #d8c3ab;
+    border-radius: 8px;
+    background: #f7efe7;
+    font-size: 14px;
+    animation: gentleWiggle 5s ease-in-out infinite;
+}
+
+.element-item:nth-child(3n) {
+    animation-delay: 0.8s;
+}
+
+.element-item:nth-child(4n) {
+    animation-delay: 1.6s;
+}
+
+@keyframes drift {
+    0% {
+        transform: translate3d(var(--x-start), 0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate3d(var(--x-end), -120vh, 0) rotate(180deg);
+    }
+}
+
+@keyframes spin {
+
+    0%,
+    100% {
+        filter: blur(0.3px);
+    }
+
+    50% {
+        filter: blur(0.8px);
+    }
+}
+
+@keyframes floatPanel {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes pulseButton {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+@keyframes gentleWiggle {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-2px) rotate(0.4deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .coffee-bean,
+    .panel,
+    button,
+    .element-item {
+        animation: none;
+    }
+}
+
+@media (max-width: 320px) {
+    .container {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 20px;
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .panel {
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 8px;
+    }
+
+    .row {
+        margin-bottom: 10px;
+        gap: 6px;
+    }
+
+    select,
+    button {
+        width: 100%;
+        font-size: 14px;
+        padding: 9px;
+    }
+
+    .result p,
+    .result-grid p {
+        font-size: 13px;
+        line-height: 1.45;
+        word-break: break-word;
+    }
+
+    .elements-list {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .element-item {
+        font-size: 13px;
+        padding: 7px;
+    }
+}
